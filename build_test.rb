@@ -50,6 +50,7 @@ class PublicBuildTest < Minitest::Test
       # The outer DIRECT policy must override this QX row's group name.
       HOST-SUFFIX,12306.cn,Global
       HOST-SUFFIX,apple.com,Apple
+      DOMAIN-SUFFIX,invalid
       HOST-SUFFIX,wechatpay.com,WeChat
       HOST-SUFFIX,bilibili.com,BiliBili
       HOST-WILDCARD,*.example.cn,China
@@ -134,6 +135,74 @@ class PublicBuildTest < Minitest::Test
     end
   end
 
+  def test_lan_routing_survives_upstream_removal_without_widening_direct_access
+    Dir.mktmpdir('lan-routing-test-') do |dir|
+      output = File.join(dir, 'dist')
+      build_with_fixture(output, fixture_rules.lines.reject { |line| line.start_with?('IP-CIDR,', 'IP6-CIDR,') }.join)
+      cfg = File.read(File.join(output, 'lazy-fix.conf'))
+      sr_rules = LazyFixBuild.active_lines(LazyFixBuild.section(cfg, 'Rule'))
+      yaml = LazyFixValidation.load_yaml(File.read(File.join(output, 'lazy-fix.yaml')))
+      clients = [
+        LazyFixValidation::Model.new(:shadowrocket, sr_rules),
+        LazyFixValidation::Model.new(:mihomo, yaml.fetch('rules'), yaml.fetch('sub-rules'))
+      ]
+      clients.each do |client|
+        assert_equal 'DIRECT', client.route(host: 'localhost')
+        client.rules.select { |rule| %w[IP-CIDR IP-CIDR6].include?(rule[:type]) }.each do |rule|
+          assert_equal ['no-resolve'], rule[:options], rule[:value]
+        end
+        %w[127.255.255.254 10.255.255.254 172.31.255.254 192.168.255.254 ::1 fdff::1].each do |ip|
+          assert_equal 'DIRECT', client.route(ip: ip), ip
+        end
+        %w[11.0.0.1 172.32.0.1 192.169.0.1 100.64.0.1 198.18.0.1 fbff::1 fe00::1].each do |ip|
+          assert_equal 'PROXY', client.route(ip: ip), ip
+        end
+        assert_equal 'PROXY', client.route(host: 'google.com', ip: '127.0.0.1')
+        assert_equal 'REJECT', client.route(host: 'ad.12306.cn', ip: '192.168.1.1')
+      end
+    end
+  end
+
+  def test_shadowrocket_validation_preserves_first_match_within_each_phase
+    model = LazyFixValidation::Model.new(:shadowrocket, %w[
+      DOMAIN-SUFFIX,ad.12306.cn,REJECT
+      DOMAIN-SUFFIX,12306.cn,DIRECT
+      IP-CIDR,192.0.2.10/32,REJECT
+      IP-CIDR,192.0.2.0/24,DIRECT
+      IP-CIDR,198.51.100.0/24,DIRECT
+      IP-CIDR6,2001:db8::/32,DIRECT
+      GEOIP,CN,DIRECT
+      FINAL,PROXY
+    ])
+    assert_equal 'REJECT', model.route(host: 'ad.12306.cn', country: 'CN')
+    assert_equal 'DIRECT', model.route(host: 'www.12306.cn')
+    assert_equal 'REJECT', model.route(ip: '192.0.2.10')
+    assert_equal 'DIRECT', model.route(ip: '192.0.2.11')
+  end
+
+  def test_fallback_fixtures_reject_an_earlier_match_with_the_same_policy
+    Dir.mktmpdir('fallback-test-') do |dir|
+      output = File.join(dir, 'dist')
+      build_with_fixture(output)
+      cfg_path = File.join(output, 'lazy-fix.cfg')
+      yaml_path = File.join(output, 'lazy-fix.yaml')
+      cfg = File.read(cfg_path)
+      yaml = LazyFixValidation.load_yaml(File.read(yaml_path))
+      cidr = 'IP-CIDR6,2001:db8::/32'
+      File.write(cfg_path, cfg.sub('FINAL,PROXY', "#{cidr},PROXY\nFINAL,PROXY"))
+      error = assert_raises(LazyFixValidation::ValidationError) { LazyFixValidation.check!(cfg_path, yaml_path) }
+      assert_match(/shadowrocket.*tcp.*fallback/i, error.message)
+
+      File.write(cfg_path, cfg)
+      ["SUB-RULE,(#{cidr}),proxy-egress", "AND,((NETWORK,udp),(#{cidr})),REJECT"].zip(%w[tcp udp]).each do |line, network|
+        changed_rules = [line] + yaml.fetch('rules')
+        File.write(yaml_path, YAML.dump(yaml.merge('rules' => changed_rules)))
+        error = assert_raises(LazyFixValidation::ValidationError) { LazyFixValidation.check!(cfg_path, yaml_path) }
+        assert_match(/mihomo.*#{network}.*fallback/i, error.message)
+      end
+    end
+  end
+
   def test_failed_directory_switch_restores_previous_output
     Dir.mktmpdir('rename-test-') do |dir|
       output, stage = %w[dist staged].map { |name| File.join(dir, name) }
@@ -180,7 +249,7 @@ class PublicBuildTest < Minitest::Test
   def test_binary_download_and_actual_retrieval_provenance
     raw = 'https://raw.githubusercontent.com/example/rules/main/Some.list'
     responses = [
-      ['', 'timeout', Struct.new(:exitstatus) { def success?; false; end }.new(28)],
+      ['', 'HTTP 404', Struct.new(:exitstatus) { def success?; false; end }.new(22)],
       ["\xAB\xCD\xEFMaxMind.com".b, '', Struct.new(:exitstatus) { def success?; true; end }.new(0)]
     ]
     calls = []
@@ -199,6 +268,25 @@ class PublicBuildTest < Minitest::Test
     end
   ensure
     ENV['GITHUB_RAW_VIA_API'] = previous if previous
+  end
+
+  def test_transient_download_failure_retries_without_appending_the_partial_response
+    url = 'https://example.org/Rules/Shadowrocket/Lan/Lan.list'
+    results = [
+      ['incomplete', '', Struct.new(:exitstatus).new(56)],
+      ['complete', '', Struct.new(:exitstatus) { def success?; true; end }.new(0)]
+    ]
+    calls = []
+    capture = lambda do |*args|
+      calls << args
+      results.shift
+    end
+    metadata = {}
+    Open3.stub(:capture3, capture) do
+      assert_equal 'complete', LazyFixBuild.download(url, max_bytes: 1000, metadata: metadata)
+    end
+    assert_equal [url, url], calls.map { |args| args[-2] }
+    assert_equal url, metadata.fetch('retrieval_url')
   end
 
   def test_supplied_databases_are_explicitly_reused_without_disclosing_paths

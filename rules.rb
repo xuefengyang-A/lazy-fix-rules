@@ -25,13 +25,18 @@ module LazyFixRules
   # A missing row policy is legal in a ruleset. The enclosing RULE-SET policy
   # always wins over a Quantumult X row's policy. The only supported option is
   # no-resolve; any token after the optional policy must be this exact option.
-  def parse_rule(line, outer_policy: nil, source: nil)
+  def parse_rule(line, outer_policy: nil, source: nil, bare_url_regex: false)
     fail_parse('rule must be a String', source) unless line.is_a?(String)
     text = line.sub(/\A\uFEFF/, '').strip
     return nil if text.empty? || text.start_with?('#', '//')
 
     fail_parse('rule contains a newline', source) if text.match?(/[\r\n]/)
-    fields = text.split(',', -1).map(&:strip)
+    fields = if (match = /\AURL-REGEX\s*,(.*)\z/.match(text))
+               payload = match[1].strip
+               ['URL-REGEX'] + (bare_url_regex ? [payload] : url_regex_fields(payload))
+             else
+               text.split(',', -1).map(&:strip)
+             end
     fail_parse('empty rule field', source) if fields.any?(&:empty?)
     original_type = fields.shift
     type = ALIASES.fetch(original_type, original_type)
@@ -56,10 +61,13 @@ module LazyFixRules
 
   def parse_ruleset(text, policy:, source:)
     fail_parse('ruleset must be a String', source) unless text.is_a?(String)
+    # Shadowrocket .list exports carry the policy on the enclosing RULE-SET.
+    # A literal comma at the end of their regex can even precede a policy name.
+    bare_url_regex = source.to_s.match?(%r{/Shadowrocket/.*\.list\z}i)
     rules = []
     text.each_line.with_index(1) do |line, number|
       location = source ? "#{source}:#{number}" : "line #{number}"
-      rule = parse_rule(line, outer_policy: policy, source: location)
+      rule = parse_rule(line, outer_policy: policy, source: location, bare_url_regex: bare_url_regex)
       if rule
         rule[:source] = source
         rule[:line] = number
@@ -67,6 +75,22 @@ module LazyFixRules
       end
     end
     rules
+  end
+
+  # In mixed or inline rules a custom group can follow the expression. Only a
+  # comma outside escapes, character classes, quantifiers and groups can end it.
+  def url_regex_fields(payload)
+    depth = 0
+    separator = nil
+    payload.scan(/\\.|\[(?:\\.|[^\\\]])*\]|\{\d*,\d*\}|[(),]/) do |token|
+      case token
+      when '(' then depth += 1
+      when ')' then depth -= 1
+      when ',' then separator = Regexp.last_match.begin(0) if depth.zero?
+      end
+    end
+    return [payload] unless separator
+    [payload[0...separator].strip, payload[(separator + 1)..-1].strip]
   end
 
   # Serializers emit complete configuration rules, not policy-free providers.
@@ -153,7 +177,8 @@ module LazyFixRules
       raise ParseError, 'FINAL cannot have a value or options' unless rule[:value].nil? && rule[:options].empty?
     else
       value = rule[:value]
-      unless value.is_a?(String) && !value.empty? && !value.match?(/[,\r\n]/)
+      unless value.is_a?(String) && !value.empty? && !value.match?(/[\r\n]/) &&
+             (rule[:type] == 'URL-REGEX' || !value.include?(','))
         raise ParseError, 'invalid rule value'
       end
       valid_options = rule[:options].empty? || (NETWORK_TYPES.include?(rule[:type]) && rule[:options] == ['no-resolve'])
