@@ -22,6 +22,17 @@ module LazyFixBuild
   ADS_URL = 'https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_ad_only.conf'
   COUNTRY_URL = 'https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb'
   ASN_URL = 'https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb'
+  # Project policy: literal localhost, loopback, RFC 1918 and RFC 4193.
+  # no-resolve keeps IP checks from triggering a DNS lookup for unrelated domains.
+  LOCAL_DIRECT_RULES = %w[
+    DOMAIN,localhost,DIRECT
+    IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+    IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+    IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+    IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+    IP-CIDR6,::1/128,DIRECT,no-resolve
+    IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  ].freeze
   GENERAL_KEYS = %w[skip-proxy tun-excluded-routes dns-server fallback-dns-server ipv6 prefer-ipv6 dns-direct-system icmp-auto-reply always-reject-url-rewrite private-ip-answer dns-direct-fallback-proxy hijack-dns udp-policy-not-supported-behaviour stun-response-ip stun-response-ipv6 block-quic].freeze
 
   def self.write(path, content)
@@ -120,14 +131,17 @@ module LazyFixBuild
     last_status = nil
     attempts.each do |retrieval_url|
       api = retrieval_url == api_url
-      # Raw GitHub gets one bounded attempt before the official Contents API.
-      # No mirror, embedded token, or quota-bypassing fallback is used.
       timeout = api_url && !api ? '25' : '120'
       args = ['curl', '--fail', '--silent', '--show-error', '--location', '--proto', '=https',
         '--proto-redir', '=https', '--connect-timeout', '8', '--max-time', timeout,
         '--retry', '0', '--max-filesize', max_bytes.to_s]
       args += ['--header', 'Accept: application/vnd.github.raw+json'] if api
       data, _error, status = Open3.capture3(*args, retrieval_url, binmode: true)
+      # Discard a partial body before retrying a transient connection failure.
+      # HTTP failures and API limits do not trigger a retry.
+      if !api && [6, 7, 18, 28, 52, 55, 56, 92].include?(status.exitstatus)
+        data, _error, status = Open3.capture3(*args, retrieval_url, binmode: true)
+      end
       last_status = status.exitstatus
       next unless status.success?
       raise "Source is empty: #{url}" if data.empty?
@@ -365,12 +379,14 @@ module LazyFixBuild
     raise '广告源没有域名规则，需要复核' if overrides['advertising_enabled'] && ads.empty?
     exceptions = overrides['exceptions'].map { |s| LazyFixRules.parse_rule(s, source: 'overrides:exceptions') }
     domestic = overrides['domestic_direct'].map { |s| LazyFixRules.parse_rule(s, source: 'overrides:domestic_direct') }
-    shared = exceptions + ads + domestic + parts[:domain] + parts[:network] + parts[:final]
+    local_direct = LOCAL_DIRECT_RULES.map { |line| LazyFixRules.parse_rule(line, source: 'build.rb:LOCAL_DIRECT_RULES') }
+    shared_tail = local_direct + parts[:network] + parts[:final]
+    shared = exceptions + ads + domestic + parts[:domain] + shared_tail
     unsupported = shared.select { |r| %w[USER-AGENT URL-REGEX].include?(r[:type]) }
     # Windows process match is platform-specific and follows ad blocking, before broad Game/Steam rules.
     win_process = overrides['windows_process_direct'].map { |p| { type: 'PROCESS-NAME', value: p, policy: 'DIRECT', options: [] } }
-    windows_rules = exceptions + ads + domestic + win_process + parts[:domain].reject { |r| %w[USER-AGENT URL-REGEX].include?(r[:type]) } + parts[:network] + parts[:final]
-    header = "# Lazy-fix batch: #{batch}\n# Advertising enabled: #{overrides['advertising_enabled']}\n# Modified generated paired snapshot; both formats share this batch.\n# Sources: https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever\n# Rule contributors: https://github.com/blackmatrix7/ios_rule_script and https://github.com/iab0x00/ProxyRules\n"
+    windows_rules = exceptions + ads + domestic + win_process + parts[:domain].reject { |r| %w[USER-AGENT URL-REGEX].include?(r[:type]) } + shared_tail
+    header = "# Lazy-fix batch: #{batch}\n# Advertising enabled: #{overrides['advertising_enabled']}\n# Modified generated paired snapshot; both formats share this batch.\n# Sources: https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever\n# See this batch's manifest.json for individual rule sources and THIRD_PARTY_NOTICES.md for attribution.\n"
     generated_rule = "[Rule]\n# 规则已展开为同批远程快照；由公开构建流程成对更新。\n" + shared.map { |r| LazyFixRules.sr_line(r) }.join("\n") + "\n\n"
     cfg = header + base.sub(/^\[Rule\].*?(?=^\[|\z)/m) { generated_rule }
     raise '规则段替换失败' if cfg.include?("\nRULE-SET,")
@@ -411,6 +427,7 @@ module LazyFixBuild
       'source_mode' => source_dir ? 'reused-snapshot' : 'downloaded', 'source_snapshot_batch' => source.snapshot_batch,
       'generator_sha256' => %w[build.rb rules.rb validate.rb].to_h { |name| [name, Digest::SHA256.file(File.join(ROOT, name)).hexdigest] },
       'base' => BASE_URL, 'advertising_source' => ADS_URL,
+      'local_direct_rules' => LOCAL_DIRECT_RULES,
       'sources' => source.entries.sort_by { |e| e['url'] },
       'geodata' => geodata,
       'counts' => { 'original_rules' => origin.size, 'original_ruleset_sources' => urls.size,

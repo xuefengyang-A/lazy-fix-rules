@@ -45,4 +45,4 @@ Mihomo 使用 Fake-IP 保留域名分流信息，并使用 Windows TUN 设置。
 
 ## 来源与许可
 
-此项目是修改、转换后的配置集合，并非上游作者的官方发行。规则与数据分别保留其来源条款，不以单一许可证替代上游许可；详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、[Johnshall 许可声明](Johnshall-CC-BY-SA-4.0.txt) 和 [blackmatrix7 许可文本](blackmatrix7-GPL-2.0.txt)。尤其 AI 规则上游另有个人非商业用途及转载限制，不能把本仓库视为无条件可商用的规则包。
+本项目将 Johnshall 的配置转换为两种格式。当前引用的分流规则集由 SynlenceLab 整理，具体来源见对应批次的 `manifest.json`。各来源保留各自的许可条款。早期批次中直接引用的 iab0x00 AI 规则另有个人非商业用途及转载限制。[SynlenceLab 规则仓库](https://github.com/SynlenceLab/SynlenceRule) · [第三方来源说明](THIRD_PARTY_NOTICES.md) · [Johnshall 许可声明](Johnshall-CC-BY-SA-4.0.txt) · [SynlenceLab 许可文本](SynlenceLab-GPL-3.0.txt) · [blackmatrix7 许可文本](blackmatrix7-GPL-2.0.txt)

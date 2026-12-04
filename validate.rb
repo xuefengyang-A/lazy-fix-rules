@@ -28,10 +28,15 @@ module LazyFixValidation
       @ignored_types.uniq!
       # SR compiles domain-related matches before IP/database matches. Mihomo
       # uses the exact output order, so fixture conflicts can expose a bad port.
-      @rules = @rules.sort_by { |rule| phase(rule) } if @kind == :shadowrocket
+      if @kind == :shadowrocket
+        # The first match wins within a phase. Ruby sort_by can reorder ties.
+        phases = [[], [], []]
+        @rules.each { |rule| phases[phase(rule)] << rule }
+        @rules = phases.flatten(1)
+      end
     end
 
-    def route(request)
+    def route(request, expect_fallback = false)
       if request[:ip].nil? && request[:host]
         value = @hosts[request[:host]]
         if value
@@ -46,7 +51,9 @@ module LazyFixValidation
           request = request.merge(ip: address) if address
         end
       end
-      result = scan(@rules, request)
+      result = scan(@rules, request) do |matched|
+        verify_fallback!(matched, request) if expect_fallback
+      end
       raise ValidationError, "#{@kind}: no final policy for fixture" unless result
 
       # Model the source General option, not a fabricated SR routing rule.
@@ -59,13 +66,24 @@ module LazyFixValidation
 
     private
 
+    def verify_fallback!(matched, request)
+      if @kind == :mihomo && request[:network] == 'udp' && request[:port] == 443
+        # The final UDP 443 guard immediately precedes MATCH,PROXY. The same
+        # guard inside proxy-egress belongs to an explicit upstream match.
+        return if matched.equal?(@rules[-2]) && matched[:type] == 'AND' &&
+                  matched[:value] == '((NETWORK,udp),(DST-PORT,443))' && matched[:target] == 'REJECT'
+      elsif matched.equal?(@rules.last) && TERMINAL_TYPES.include?(matched[:type])
+        return
+      end
+      raise ValidationError, "#{@kind} #{request[:network]} fallback fixture matched #{matched[:type]} before the expected default"
+    end
+
     def phase(rule)
       return 2 if TERMINAL_TYPES.include?(rule[:type])
       IP_TYPES.include?(rule[:type]) ? 1 : 0
     end
 
-    # Split only commas outside logic-rule parentheses; regex payloads emitted
-    # by this project have no commas and retain their original escaping.
+    # A comma inside a logic-rule condition is not a top-level separator.
     def fields(text)
       parts = []
       start = 0
@@ -102,7 +120,20 @@ module LazyFixValidation
 
     def compile(text, condition = false)
       raise ValidationError, 'rule must be a string' unless text.is_a?(String)
-      tokens = fields(text)
+      if (match = /\A\s*((?:URL|DOMAIN)-REGEX)\s*,(.*)\z/i.match(text))
+        type, payload = match.captures
+        # The generated row always ends in its policy. Preserve every byte
+        # between that separator and the first comma, including regex syntax.
+        if condition
+          tokens = [type, payload.strip]
+        else
+          value, separator, target = payload.rpartition(',')
+          raise ValidationError, 'rule policy is missing' if separator.empty?
+          tokens = [type, value.strip, target.strip]
+        end
+      else
+        tokens = fields(text)
+      end
       type = tokens.shift.to_s.upcase
       raise ValidationError, "unsupported rule type: #{type}" unless TYPES.include?(type)
       rule = { type: type }
@@ -144,10 +175,12 @@ module LazyFixValidation
           children = @sub_rules[rule[:target]]
           raise ValidationError, 'referenced sub-rule is missing' unless children
           result = scan(children, request, depth + 1)
-          return result if result
+          next unless result
         else
-          return policy(rule[:target])
+          result = policy(rule[:target])
         end
+        yield rule if block_given?
+        return result
       end
       nil
     end
@@ -244,8 +277,8 @@ module LazyFixValidation
       if intended == 'PROXY' && request[:network] == 'udp' && request[:port] == 443
         intended = 'REJECT'
       end
-      actual = { mihomo: mh.route(request) }
-      actual[:shadowrocket] = sr.route(request) unless test[:only_windows]
+      actual = { mihomo: mh.route(request, test[:fallback]) }
+      actual[:shadowrocket] = sr.route(request, test[:fallback]) unless test[:only_windows]
       expected = actual.keys.each_with_object({}) { |client, hash| hash[client] = intended }
       {
         name: test[:name], request: request, only_windows: !!test[:only_windows],
@@ -293,7 +326,7 @@ module LazyFixValidation
 
   def fixtures(advertising_enabled, advertising_domain = 'ad.12306.cn', windows_process_direct = ['cs2.exe'])
     direct = %w[moutai519.com.cn app.moutai519.com.cn huya.com img.huya.com msstatic.com pvp.wanmei.com csgo.5eplay.com val.qq.com localhost apple.com wechatpay.com www.bilibili.com]
-    proxy = %w[youtube.com netflix.com store.steampowered.com google.com example.invalid github.com]
+    proxy = %w[youtube.com netflix.com store.steampowered.com google.com github.com]
     cases = direct.map { |host| { name: "direct:#{host}", request: { host: host }, expected: 'DIRECT' } }
     cases += proxy.map { |host| { name: "proxy:#{host}", request: { host: host }, expected: 'PROXY' } }
     ad_host = advertising_enabled ? advertising_domain : 'ad.12306.cn'
@@ -304,12 +337,16 @@ module LazyFixValidation
     %w[127.0.0.1 10.8.0.1 172.16.5.3 192.168.1.9 ::1 fc00::1234].each do |ip|
       cases << { name: "private-ip:#{ip}", request: { ip: ip }, expected: 'DIRECT' }
     end
+    # RFC 3849 documentation address. The offline model supplies no DNS, ASN
+    # or country here, so both clients can exercise their default route.
+    fallback_ip = '2001:db8::1'
     cases += [
+      { name: 'fallback-proxy-tcp', request: { ip: fallback_ip }, expected: 'PROXY', fallback: true },
       { name: 'domain-before-cn-ip:google', request: { host: 'google.com', ip: '223.5.5.5', country: 'CN' }, expected: 'PROXY' },
       { name: 'domain-before-us-ip:moutai', request: { host: 'moutai519.com.cn', ip: '8.8.8.8', country: 'US' }, expected: 'DIRECT' },
       { name: 'advertising-before-cn-ip', request: { host: ad_host, ip: '223.5.5.5', country: 'CN' }, expected: advertising_enabled ? 'REJECT' : 'DIRECT' },
       { name: 'proxy-udp443', request: { host: 'youtube.com', network: 'udp', port: 443 }, expected: 'REJECT' },
-      { name: 'fallback-proxy-udp443', request: { host: 'example.invalid', network: 'udp', port: 443 }, expected: 'REJECT' },
+      { name: 'fallback-proxy-udp443', request: { ip: fallback_ip, network: 'udp', port: 443 }, expected: 'REJECT', fallback: true },
       { name: 'direct-udp443', request: { host: 'huya.com', network: 'udp', port: 443 }, expected: 'DIRECT' },
       { name: 'proxy-udp27015', request: { host: 'youtube.com', network: 'udp', port: 27015 }, expected: 'PROXY' }
     ]

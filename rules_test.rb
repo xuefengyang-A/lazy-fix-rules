@@ -2,6 +2,7 @@
 
 require 'minitest/autorun'
 require_relative 'rules'
+require_relative 'validate'
 
 class LazyFixRulesTest < Minitest::Test
   Rules = LazyFixRules
@@ -54,6 +55,26 @@ class LazyFixRulesTest < Minitest::Test
       assert_equal "#{line},PROXY", Rules.sr_line(rule)
       assert_raises(Rules::UnsupportedRuleError) { Rules.mihomo_line(rule) }
     end
+  end
+
+  def test_shadowrocket_regex_payload_survives_ruleset_output_and_validation
+    source = 'https://example.org/Rules/Shadowrocket/Lan/Lan.list'
+    lan = '^https?://[a-z]([a-z0-9-]{0,61}[a-z0-9])?(?::\d+)?(?:/|$)'
+    [lan, '^https://example/[),](foo,bar)/a\,b,x', '^https://example/a,,b,DIRECT'].each do |pattern|
+      input = "URL-REGEX,#{pattern}"
+      rule = Rules.parse_ruleset(input, policy: 'DIRECT', source: source).fetch(0)
+      assert_equal pattern, rule[:value]
+      output = Rules.sr_line(rule)
+      assert_equal "#{input},DIRECT", output
+      parsed = LazyFixValidation::Model.new(:shadowrocket, [output]).rules.fetch(0)
+      assert_equal pattern, parsed[:value]
+      assert_equal 'DIRECT', parsed[:target]
+      assert_empty parsed[:options]
+      assert_raises(Rules::UnsupportedRuleError) { Rules.mihomo_line(rule) }
+    end
+    with_policy = Rules.parse_rule("URL-REGEX,#{lan},My Group")
+    assert_equal lan, with_policy[:value]
+    assert_equal 'My Group', with_policy[:policy]
   end
 
   def test_wildcard_conversion_matches_full_hostname_and_escapes_literals
