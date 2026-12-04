@@ -15,6 +15,7 @@ name: Build and publish rules
       - THIRD_PARTY_NOTICES.md
       - Johnshall-CC-BY-SA-4.0.txt
       - blackmatrix7-GPL-2.0.txt
+      - SynlenceLab-GPL-3.0.txt
   schedule:
     # UTC 00:30 = Asia/Taipei 08:30. GitHub scheduling can be delayed.
     - cron: '30 0 * * *'
@@ -131,7 +132,7 @@ jobs:
             raise "Node link found: #{name}" if text.match?(%r{(?:vless|vmess|trojan|ssr?|hysteria2?|tuic)://}i)
             raise "Private material found: #{name}" if text.match?(/-----BEGIN (?:[A-Z ]*PRIVATE KEY|CERTIFICATE)-----/) || text.match?(/^\s*(?:uuid|password|private-key|ca-p12|ca-passphrase)\s*[:=]\s*\S+/i)
           end
-          docs = %w[README.md THIRD_PARTY_NOTICES.md Johnshall-CC-BY-SA-4.0.txt blackmatrix7-GPL-2.0.txt]
+          docs = %w[README.md THIRD_PARTY_NOTICES.md Johnshall-CC-BY-SA-4.0.txt blackmatrix7-GPL-2.0.txt SynlenceLab-GPL-3.0.txt]
           FileUtils.mkdir_p(target)
           publish.each do |name|
             FileUtils.mkdir_p(File.dirname(File.join(target, name)))
