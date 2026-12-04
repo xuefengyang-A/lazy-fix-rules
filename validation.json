@@ -292,24 +292,6 @@
       "passed": true
     },
     {
-      "name": "proxy:example.invalid",
-      "request": {
-        "network": "tcp",
-        "port": 443,
-        "host": "example.invalid"
-      },
-      "only_windows": false,
-      "expected": {
-        "mihomo": "PROXY",
-        "shadowrocket": "PROXY"
-      },
-      "actual": {
-        "mihomo": "PROXY",
-        "shadowrocket": "PROXY"
-      },
-      "passed": true
-    },
-    {
       "name": "proxy:github.com",
       "request": {
         "network": "tcp",
@@ -454,6 +436,24 @@
       "passed": true
     },
     {
+      "name": "fallback-proxy-tcp",
+      "request": {
+        "network": "tcp",
+        "port": 443,
+        "ip": "2001:db8::1"
+      },
+      "only_windows": false,
+      "expected": {
+        "mihomo": "PROXY",
+        "shadowrocket": "PROXY"
+      },
+      "actual": {
+        "mihomo": "PROXY",
+        "shadowrocket": "PROXY"
+      },
+      "passed": true
+    },
+    {
       "name": "domain-before-cn-ip:google",
       "request": {
         "network": "tcp",
@@ -536,7 +536,7 @@
       "request": {
         "network": "udp",
         "port": 443,
-        "host": "example.invalid"
+        "ip": "2001:db8::1"
       },
       "only_windows": false,
       "expected": {
@@ -604,12 +604,12 @@
     }
   ],
   "rule_counts": {
-    "shadowrocket": 101915,
-    "mihomo": 101786
+    "shadowrocket": 205048,
+    "mihomo": 204900
   },
   "ignored_shadowrocket_types": [
-    "USER-AGENT",
-    "URL-REGEX"
+    "URL-REGEX",
+    "USER-AGENT"
   ],
   "limits": [
     "Offline output parsing and selected rule fixtures only; neither client was started and no test network traffic was sent.",
@@ -628,7 +628,7 @@
     "passed": null,
     "reason": "MIHOMO_BIN was not supplied; independent output parsing and routing fixtures only. No core syntax check was performed."
   },
-  "batch": "20261201T162211Z-ca66b5",
+  "batch": "20261204T074555Z-6977fb",
   "shadowrocket_extension_alias_identical": true,
   "shadowrocket_non_rule_sections_preserved": true,
   "windows_only_processes": [
@@ -636,790 +636,904 @@
   ],
   "unsupported_mihomo_rules": [
     {
+      "type": "URL-REGEX",
+      "value": "^https?://chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/AI/AI.list"
+    },
+    {
       "type": "USER-AGENT",
       "value": "*YouTubeMusic*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list"
     },
     {
       "type": "USER-AGENT",
       "value": "*com.google.ios.youtubemusic*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list"
     },
     {
       "type": "USER-AGENT",
       "value": "*youtube*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list"
     },
     {
       "type": "USER-AGENT",
       "value": "YouTube*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list"
     },
     {
       "type": "USER-AGENT",
       "value": "YouTubeMusic*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list"
     },
     {
       "type": "USER-AGENT",
       "value": "com.google.ios.youtube*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list"
     },
     {
       "type": "USER-AGENT",
       "value": "com.google.ios.youtubemusic*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*(^|\\.)apiproxy-device-prod-nlb-.+\\.amazonaws\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Netflix/Netflix.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*(^|\\.)apiproxy-website-nlb-prod-.+\\.amazonaws\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Netflix/Netflix.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*(^|\\.)dualstack\\.apiproxy-.+\\.amazonaws\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Netflix/Netflix.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*(^|\\.)dualstack\\.ichnaea-web-.+\\.amazonaws\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Netflix/Netflix.list"
     },
     {
       "type": "USER-AGENT",
       "value": "Argo*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Netflix/Netflix.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Netflix/Netflix.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://hses[1-7]?\\.akamaized\\.net(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Disney/Disney.list"
     },
     {
       "type": "USER-AGENT",
       "value": "Disney+*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Disney/Disney.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Disney/Disney.list"
     },
     {
       "type": "USER-AGENT",
       "value": "HBO%20NOW*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/HBO/HBO.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/HBO/HBO.list"
     },
     {
       "type": "USER-AGENT",
       "value": "HBOMAX*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/HBO/HBO.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/HBO/HBO.list"
     },
     {
       "type": "USER-AGENT",
       "value": "Spotify*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Spotify/Spotify.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list"
     },
     {
       "type": "USER-AGENT",
       "value": "PayPal*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/PayPal/PayPal.list"
     },
     {
-      "type": "USER-AGENT",
-      "value": "InstantVideo.US*",
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*.+\\.awsdns-[0-9][0-9]\\.(co\\.uk|com|net|org)(?::\\d+)?(?:/|$)",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Amazon/Amazon.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Amazon/Amazon.list"
     },
     {
-      "type": "USER-AGENT",
-      "value": "Prime%20Video*",
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*.+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)(?::\\d+)?(?:/|$)",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Amazon/Amazon.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Amazon/Amazon.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*.+\\.awsdns-cn-[0-9][a-e0-9]\\.cn(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Amazon/Amazon.list"
     },
     {
       "type": "URL-REGEX",
       "value": "^https?:\\/\\/www\\.amazon\\.com\\/(Amazon-Video|gp\\/video)\\/",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Amazon/Amazon.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Microsoft*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "OneDrive*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "OneDriveiOSApp*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "%E4%BA%91%E7%AB%AF%E7%A1%AC%E7%9B%98*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*com.google.Drive*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Google.Drive*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*FindMyiPhone?",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*Music?",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*WeatherFoundation*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*com.apple.Maps?",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*com.apple.mobileme.fmip1",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "FMDClient*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "FMFD*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "FindMyFriends*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "FindMyiPhone*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Maps*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Wallet*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.apple.Maps",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.apple.appstored*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "fmflocatord*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "geod*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "locationd*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "passd*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Music*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "AppleNews*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "AppleTV*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.apple.news*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.apple.trustd*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.apple.tv*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*bili*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Bilibili*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "bili*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "bili-inter*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/NetEaseMusic/NetEaseMusic.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "NeteaseMusic*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/NetEaseMusic/NetEaseMusic.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "MicroMessenger*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat/WeChat.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "WeChat*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat/WeChat.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "TikTok*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/TikTok/TikTok.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "AbemaTV*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "All4*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Anime*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Argo*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "BBCiPlayer*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "DAZN*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Deezer*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Disney+*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "FOX%20NOW*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "HBO%20GO%20PROD%20HKG*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "HBO%20NOW*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "HWTVMobile*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "ITV_Player*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Amazon/Amazon.list"
     },
     {
       "type": "USER-AGENT",
       "value": "InstantVideo.US*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "JOOX*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "KKTV*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "LINE%20TV*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "My5*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Niconico*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "PBS*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Pandora*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Amazon/Amazon.list"
     },
     {
       "type": "USER-AGENT",
       "value": "Prime%20Video*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Amazon/Amazon.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://.+-mihayo\\.akamaized\\.net(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Game/Game.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://cdn\\d-epicgames-\\d+\\.file\\.myqcloud\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Game/Game.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://epicgames-download\\d-\\d+\\.file\\.myqcloud\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Game/Game.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://epicgames-download\\d\\.akamaized\\.net(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Game/Game.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "SoundCloud*",
+      "value": "Microsoft*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Spotify*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "TIDAL*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "TaiwanGood*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "TikTok*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "TwDramas",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Viu*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "ViuTV*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "WeMusic*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "YouTube*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "YouTubeMusic*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.google.ios.youtube*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.google.ios.youtubemusic*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "com.kktv.ios.kktv*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "encoreTVB*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "mytv*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Duolingo*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Microsoft/Microsoft.list"
     },
     {
       "type": "USER-AGENT",
       "value": "OneDrive*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Microsoft/Microsoft.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "PayPal*",
+      "value": "OneDriveiOSApp*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Microsoft/Microsoft.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Google/Google.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com(?::\\d+)?(?:/|$)",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Google/Google.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "Roam*",
+      "value": "%E4%BA%91%E7%AB%AF%E7%A1%AC%E7%9B%98*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Google/Google.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "WhatsApp*",
+      "value": "*com.google.Drive*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Google/Google.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "battleroyale*",
+      "value": "Google.Drive*",
       "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Google/Google.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "*FindMyiPhone?",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "*Music?",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "*WeatherFoundation*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "*com.apple.Maps?",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "*com.apple.mobileme.fmip1",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "AppleNews*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "AppleTV*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "FMDClient*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "FMFD*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "FindMyFriends*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "FindMyiPhone*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Maps*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Music*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Wallet*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "com.apple.Maps",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "com.apple.appstored*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "com.apple.news*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
     },
     {
       "type": "USER-AGENT",
       "value": "com.apple.trustd*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "hearthstone*",
-      "policy": "PROXY",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "%E4%B8%AD%E5%9B%BD%E5%B7%A5%E5%95%86%E9%93%B6%E8%A1%8C*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "%E4%BA%AC%E4%B8%9C%E5%88%B0%E5%AE%B6*",
+      "value": "com.apple.tv*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1*",
+      "value": "fmflocatord*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "%E4%BC%98%E9%85%B7*",
+      "value": "geod*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "%E5%8D%B3%E5%88%BB*",
+      "value": "locationd*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "passd*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "*bili*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/BiliBili/BiliBili.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Bilibili*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/BiliBili/BiliBili.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "bili*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/BiliBili/BiliBili.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "bili-inter*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/BiliBili/BiliBili.list"
     },
     {
       "type": "USER-AGENT",
       "value": "%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "*Vainglory*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "AdBlock*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Best%20Trace*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "MegaWerewolf*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "MicroMessenger%20Client",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "MicroMessenger*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "MicroMessengerClient*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Microsoft*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "Moke*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/NetEaseMusic/NetEaseMusic.list"
     },
     {
       "type": "USER-AGENT",
       "value": "NeteaseMusic*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/NetEaseMusic/NetEaseMusic.list"
     },
     {
       "type": "USER-AGENT",
-      "value": "QQ*",
+      "value": "MicroMessenger*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "RemotePlay*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "TIM*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
-    },
-    {
-      "type": "USER-AGENT",
-      "value": "TeamViewer*",
-      "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/WeChat/WeChat.list"
     },
     {
       "type": "USER-AGENT",
       "value": "WeChat*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/WeChat/WeChat.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "TikTok*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/TikTok/TikTok.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "AbemaTV*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "All4*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Anime*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Argo*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "BBCiPlayer*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "DAZN*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Deezer*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Disney+*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Duolingo*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "FOX%20NOW*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "HBO%20GO%20PROD%20HKG*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "HBO%20NOW*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "HWTVMobile*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "ITV_Player*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "InstantVideo.US*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "JOOX*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "KKTV*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "LINE%20TV*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "My5*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Niconico*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "OneDrive*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "PBS*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Pandora*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "PayPal*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Prime%20Video*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Roam*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "SoundCloud*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Spotify*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "TIDAL*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "TaiwanGood*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "TikTok*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "TwDramas",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Viu*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "ViuTV*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "WeMusic*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "WhatsApp*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "YouTube*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "YouTubeMusic*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "battleroyale*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "com.apple.trustd*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "com.google.ios.youtube*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "com.google.ios.youtubemusic*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "com.kktv.ios.kktv*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "encoreTVB*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "hearthstone*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "mytv*",
+      "policy": "PROXY",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://.+-mihayo\\.akamaized\\.net(?::\\d+)?(?:/|$)",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*.+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)(?::\\d+)?(?:/|$)",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[^/:]*.+\\.awsdns-cn-[0-9][a-e0-9]\\.cn(?::\\d+)?(?:/|$)",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "%E4%B8%AD%E5%9B%BD%E5%B7%A5%E5%95%86%E9%93%B6%E8%A1%8C*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "%E4%BA%AC%E4%B8%9C%E5%88%B0%E5%AE%B6*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "%E4%BC%98%E9%85%B7*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "%E5%8D%B3%E5%88%BB*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "%E7%BD%91%E6%98%93%E4%BA%91%E9%9F%B3%E4%B9%90*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "*Vainglory*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "AdBlock*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Best%20Trace*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "MegaWerewolf*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "MicroMessenger%20Client",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "MicroMessenger*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "MicroMessengerClient*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Microsoft*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "Moke*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "NeteaseMusic*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "QQ*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "RemotePlay*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "TIM*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "TeamViewer*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "USER-AGENT",
+      "value": "WeChat*",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "WebTorrent*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "YYeTs*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "arrowio*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "balls*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "cmb*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "cmblife*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "eusoft_ting_en_iphone",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "hearthstone*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "hide*",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
     },
     {
       "type": "USER-AGENT",
       "value": "ting_en",
       "policy": "DIRECT",
-      "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list"
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list"
+    },
+    {
+      "type": "URL-REGEX",
+      "value": "^https?://[a-z]([a-z0-9-]{0,61}[a-z0-9])?(?::\\d+)?(?:/|$)",
+      "policy": "DIRECT",
+      "source": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Lan/Lan.list"
     }
   ],
   "not_live_tested": [
