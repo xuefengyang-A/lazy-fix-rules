@@ -2,15 +2,15 @@
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryAi!cn、CategoryAiChat!cn（DLC 的 AI 分类）
-# UPDATED: 2026-12-05
-# UPSTREAM: 2026-12-05
+# UPDATED: 2026-12-10
+# UPSTREAM: 2026-12-10
 # DOMAIN: 52
 # DOMAIN-KEYWORD: 2
-# DOMAIN-SUFFIX: 205
+# DOMAIN-SUFFIX: 207
 # IP-ASN: 1
 # IP-CIDR: 4
 # URL-REGEX: 1
-# TOTAL: 265
+# TOTAL: 267
 # SOURCES: acl4ssr, dlc, fmz200, fork, handmade
 
 DOMAIN,ai.google.dev
@@ -248,6 +248,8 @@ DOMAIN-SUFFIX,poecdn.net
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,sider.ai
