@@ -1,7 +1,7 @@
 {
   "artifact": "lazy-fix-public",
-  "batch": "20261210T144041Z-ecda07",
-  "generated_at": "2026-12-10T14:40:54Z",
+  "batch": "20261211T153025Z-bdea76",
+  "generated_at": "2026-12-11T15:30:41Z",
   "source_mode": "downloaded",
   "source_snapshot_batch": null,
   "generator_sha256": {
@@ -25,9 +25,9 @@
       "url": "https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_ad_only.conf",
       "retrieval_url": "https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_ad_only.conf",
       "file": "sources/6854e02990cdb67c-sr_ad_only.conf",
-      "sha256": "775399761944b60f71d141a84ded985a811ccb180413214d6380f5ac81843538",
-      "bytes": 2282661,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "sha256": "2279b6d1f6b8d4f7cd3fb76c348a98e3304bfebf728385fe6947dfde0d0660df",
+      "bytes": 2297529,
+      "captured_at": "2026-12-11T15:30:27Z",
       "acquisition": "downloaded"
     },
     {
@@ -36,7 +36,7 @@
       "file": "sources/3c348d404b61f7f8-lazy.conf",
       "sha256": "f2a35a96fe58dee737cba2b5a5f3f4311424abca66fcafd40970ac02cb7d97e5",
       "bytes": 23033,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -45,7 +45,7 @@
       "file": "sources/b346654cb751b5e8-AI.list",
       "sha256": "83bab9327b1d541fcf40c6889ed4e1cb40ffc949a7ea531eb11f2a5cfd805bfe",
       "bytes": 8605,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -54,7 +54,7 @@
       "file": "sources/f4b078ec1be2b6ae-Amazon.list",
       "sha256": "5214e64af4b941a381e153c0586ad1b38f49b829ca6a77863d43a6434b5c4d5a",
       "bytes": 8634,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -63,7 +63,7 @@
       "file": "sources/b711e9b67a4803f6-Apple.list",
       "sha256": "86089bd2173187bbf10042c4a65b71aba2ce9f572eb6ff218f8abdf7b29d12be",
       "bytes": 51820,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -72,7 +72,7 @@
       "file": "sources/815b7ac6847cc1ad-Baidu.list",
       "sha256": "98791ef7bdece9edc8dfbf005eaf1f1524a5375c3559054cd85bca614b14858c",
       "bytes": 8276,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -81,16 +81,16 @@
       "file": "sources/06bac6c16f403fdd-BiliBili.list",
       "sha256": "b938db5909f57461298a8995e3fc82d324561c43f32b753dad7f43d92b01a1a0",
       "bytes": 4888,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
       "url": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list",
       "retrieval_url": "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list",
       "file": "sources/3861242301402d77-China.list",
-      "sha256": "d6986dc3d8853894249e1ed229fa46e410b1acc9efe10a7c88d570e0c41679d7",
-      "bytes": 2902338,
-      "captured_at": "2026-12-10T14:40:43Z",
+      "sha256": "e91d8d15dce43e9f27bb9b2eaf3c42eb51f619b4b13e8683636c05e59d47b21d",
+      "bytes": 2900514,
+      "captured_at": "2026-12-11T15:30:26Z",
       "acquisition": "downloaded"
     },
     {
@@ -99,7 +99,7 @@
       "file": "sources/f281b5bdff87e43b-Disney.list",
       "sha256": "ca889d022b267029782c046ff84f90dc0809a8bb6b9eea07e1eb1630ece7058a",
       "bytes": 7647,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -108,7 +108,7 @@
       "file": "sources/75b34f3d129d5c2b-DouBan.list",
       "sha256": "284b2faa4af54e4d46d60d62ad0482cd4209c47b7d759c507b134596e0d765a6",
       "bytes": 457,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -117,7 +117,7 @@
       "file": "sources/190eb8278915ef0c-DouYin.list",
       "sha256": "37bc8b169504c48605d6655b9a37b780a7f47411559df4e847c308b23cd39152",
       "bytes": 2647,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:26Z",
       "acquisition": "downloaded"
     },
     {
@@ -126,7 +126,7 @@
       "file": "sources/5bc56c48d787b9a9-Epic.list",
       "sha256": "d2e98ad4eacf983531d7b976d8c62b14793324cf31b53364a2ceddbb7c23588e",
       "bytes": 822,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -135,7 +135,7 @@
       "file": "sources/0b736a6efe0732e9-Facebook.list",
       "sha256": "b5c5fbadc784b08a4c7952b1999faf6cd7ef56ff14418f903ef9fc93b4ffc479",
       "bytes": 18088,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -144,7 +144,7 @@
       "file": "sources/5c09c790c095d11f-Game.list",
       "sha256": "37cf67f95078a5ec15444fd6e01b47b15fd56188884aaf7bc52e87c4fa29e87a",
       "bytes": 35634,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -153,7 +153,7 @@
       "file": "sources/635384534fc987ac-GitHub.list",
       "sha256": "d08b2cc29326e27bc5fe25da08f2102f22c775904f2bf563346794ac4c76adc0",
       "bytes": 3013,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -162,7 +162,7 @@
       "file": "sources/227c87227b0f75a9-Global.list",
       "sha256": "e119046cef15f94691d51bbfa5b55e2af455d698e77c5347f96fa4bab13933db",
       "bytes": 846887,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:26Z",
       "acquisition": "downloaded"
     },
     {
@@ -171,7 +171,7 @@
       "file": "sources/7e94ed0d4f479958-Google.list",
       "sha256": "c7d64dcce1308f50363f6fec8de6f00485caa8cd98e3c685de83922e66b32863",
       "bytes": 25243,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -180,7 +180,7 @@
       "file": "sources/7364c46688d76592-HBO.list",
       "sha256": "5659787a8c06cc78b3e29c673039bf94e42957d3ba01a6d1e5761028947f9192",
       "bytes": 3137,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -189,7 +189,7 @@
       "file": "sources/bd90d108bd1a49fc-Lan.list",
       "sha256": "71fafcd254ac1deee24c07e9c318792e5c0b1dbeec56a93d6873369848233406",
       "bytes": 4593,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:26Z",
       "acquisition": "downloaded"
     },
     {
@@ -198,7 +198,7 @@
       "file": "sources/e3b7b0f31e2bfac7-Microsoft.list",
       "sha256": "65601575e4b380ce163392e62132f0c55920f1b811c4d076325bed2cbeffb6bd",
       "bytes": 23796,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -207,7 +207,7 @@
       "file": "sources/7b3b121fa1aef1fe-NetEaseMusic.list",
       "sha256": "762a992902f083e543f4c1563711ca11dc7ecee51b7e8527509057e5f50aa793",
       "bytes": 1474,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -216,7 +216,7 @@
       "file": "sources/e730c994aa20dfd8-Netflix.list",
       "sha256": "89a2e9bb132cc41ea17a587d0a10c018d4411f3aa6723965587b4f2e191595fc",
       "bytes": 41051,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -225,7 +225,7 @@
       "file": "sources/cdbda6616787ffcf-Nintendo.list",
       "sha256": "01290aaf754960494a2a1751f4803f12d91e2db3d83e4fa643b65f975b0733f7",
       "bytes": 4314,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -234,7 +234,7 @@
       "file": "sources/90c9ab0317d931d9-PayPal.list",
       "sha256": "1c6e7856283a5a0f87f6b18f88dc4f631a8e72ec7321135a51e7c55af123f5e4",
       "bytes": 7924,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -243,7 +243,7 @@
       "file": "sources/f2232ac20eee805b-Sina.list",
       "sha256": "63b873ddd38e8753fe65b7e8cc6677495d5fc884ba4d2a7d04325cdfa2145da5",
       "bytes": 3301,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -252,7 +252,7 @@
       "file": "sources/47fd18c9083f7907-Sony.list",
       "sha256": "ef741fc7737618f3a3fa7b922f79df4add7b2846c0bf686cc98a96912e52e759",
       "bytes": 3873,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -261,7 +261,7 @@
       "file": "sources/954be6760989eaf4-Spotify.list",
       "sha256": "b57c615e9ac449cf3d23321afa979148c818e2cc970072fcebbb313cd3bb42b7",
       "bytes": 1610,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -270,7 +270,7 @@
       "file": "sources/a2140494a51a118a-Steam.list",
       "sha256": "8430ffc0e9a436f51063e4f4370dade98eb4b8a687222b299f0c97a0f9e12822",
       "bytes": 3219,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -279,7 +279,7 @@
       "file": "sources/f994bd2fa756e8e8-SteamCN.list",
       "sha256": "6e54a5feff8cca64a7e4bb3f5cf36b44f2d839686f9a293c8d025152a87ae6a7",
       "bytes": 916,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -288,7 +288,7 @@
       "file": "sources/3d6ecc43cbf8d4b2-Telegram.list",
       "sha256": "5b74a40a8416667eb79a65a0b401012de353dc7a60708ec8113fa61c6c5d8dda",
       "bytes": 1881,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -297,7 +297,7 @@
       "file": "sources/52fb58de420f0631-TikTok.list",
       "sha256": "752a4e2e671bf91f0d9512268ce3801f7c291dfac28f9fc111c98d7129136be2",
       "bytes": 2192,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:26Z",
       "acquisition": "downloaded"
     },
     {
@@ -306,7 +306,7 @@
       "file": "sources/3ca4678bd3b63bdc-Twitter.list",
       "sha256": "54792bdc85dd170d86dd860fc723385f028b3516fc39dd8700dfd78c760773f3",
       "bytes": 1491,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -315,7 +315,7 @@
       "file": "sources/b316ebc72e228971-WeChat.list",
       "sha256": "c1473ad11e26262436d76e19124a2a7bc49f7d6f9e902cbac2c477c1df393a39",
       "bytes": 10673,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:26Z",
       "acquisition": "downloaded"
     },
     {
@@ -324,7 +324,7 @@
       "file": "sources/86bc1ef293154272-XiaoHongShu.list",
       "sha256": "800a31f9e77dfbf205898337322c67c753793530da55aa61df7023d533f6c720",
       "bytes": 735,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:26Z",
       "acquisition": "downloaded"
     },
     {
@@ -333,7 +333,7 @@
       "file": "sources/88f37307045500b5-YouTube.list",
       "sha256": "285486a33a3d92da4226faee025bd5727d3132ff965a2c1a1454979e116c9a0e",
       "bytes": 5831,
-      "captured_at": "2026-12-10T14:40:42Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     },
     {
@@ -342,7 +342,7 @@
       "file": "sources/7f30a458ce2449e5-Zhihu.list",
       "sha256": "e9309ec06cac5af608b65372b42a7af540f615dd10e2017f823287cd090d23f8",
       "bytes": 697,
-      "captured_at": "2026-12-10T14:40:43Z",
+      "captured_at": "2026-12-11T15:30:25Z",
       "acquisition": "downloaded"
     }
   ],
@@ -351,34 +351,34 @@
       "file": "data/Country.mmdb",
       "sha256": "507da9bf6396e9f88458bf8cd1d87bfba9bc34c10e50095ed82e46f493bb095a",
       "bytes": 7583569,
-      "captured_at": "2026-12-10T14:40:54Z",
+      "captured_at": "2026-12-11T15:30:41Z",
       "source": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb",
       "retrieval_url": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb",
       "acquisition": "downloaded"
     },
     {
       "file": "data/ASN.mmdb",
-      "sha256": "e9322ef4050acd60bb430bda847d0cf7141140a1591c3ae00a5463ad34f5b29a",
-      "bytes": 9099229,
-      "captured_at": "2026-12-10T14:40:54Z",
+      "sha256": "e8cede591d160c88646a255db7f25da9088bbc9fcf8a3301425e375da07f462b",
+      "bytes": 9076527,
+      "captured_at": "2026-12-11T15:30:41Z",
       "source": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb",
       "retrieval_url": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb",
       "acquisition": "downloaded"
     }
   ],
   "counts": {
-    "original_rules": 148210,
+    "original_rules": 148143,
     "original_ruleset_sources": 34,
-    "advertising_domain_rules": 57609,
+    "advertising_domain_rules": 57976,
     "advertising_ip_rules_excluded": 128,
-    "shadowrocket_rules": 205834,
+    "shadowrocket_rules": 206134,
     "mihomo_unsupported_rules": 150,
     "domestic_supplements": 8
   },
   "outputs": {
-    "lazy-fix.cfg": "c3efe869d913c1c69baeeb3c788d47b5adb623ca1ee0e077b5b30c2409bd7b4b",
-    "lazy-fix.conf": "c3efe869d913c1c69baeeb3c788d47b5adb623ca1ee0e077b5b30c2409bd7b4b",
-    "lazy-fix.yaml": "cd9650b2ee379f781159101944e18106eeceb761ad6fe91851b8671ececbf542",
+    "lazy-fix.cfg": "c45187b0ceb3bba97f4a2d4dcd1f2079471699f7a005df03e470720e6f29fcb9",
+    "lazy-fix.conf": "c45187b0ceb3bba97f4a2d4dcd1f2079471699f7a005df03e470720e6f29fcb9",
+    "lazy-fix.yaml": "e88194e14e37809aa7df44292d8eec631ecc6271103a7341f3a449be0e73e5c3",
     "overrides.json": "e980c877f17f216b84065d33c73fd847fc27b15132d0cee9a9a7d2b4ab5a7b3c"
   },
   "aliases": {
