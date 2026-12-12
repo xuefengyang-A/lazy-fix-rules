@@ -2,25 +2,30 @@
 # AUTHOR: SynlenceLab
 # REPO: https://github.com/SynlenceLab/SynlenceRule
 # DESC: 合并自 CategoryAi!cn、CategoryAiChat!cn（DLC 的 AI 分类）
-# UPDATED: 2026-12-10
-# UPSTREAM: 2026-12-10
-# DOMAIN: 52
+# UPDATED: 2026-12-12
+# UPSTREAM: 2026-12-12
+# DOMAIN: 58
 # DOMAIN-KEYWORD: 2
-# DOMAIN-SUFFIX: 207
+# DOMAIN-SUFFIX: 208
 # IP-ASN: 1
 # IP-CIDR: 4
 # URL-REGEX: 1
-# TOTAL: 267
+# TOTAL: 274
 # SOURCES: acl4ssr, dlc, fmz200, fork, handmade
 
 DOMAIN,ai.google.dev
+DOMAIN,aicode.clients.google.com
+DOMAIN,aicode.clients6.google.com
+DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,api.together.xyz
 DOMAIN,appsgenaiserver-pa.clients.google.com
 DOMAIN,appsgenaiserver-pa.clients6.google.com
@@ -64,6 +69,7 @@ DOMAIN,production-openaicom-storage.azureedge.net
 DOMAIN,production.museai.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,sydney.bing.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.azure.com
@@ -80,6 +86,7 @@ DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,anthropic.team
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,anythingllm.com
 DOMAIN-SUFFIX,api.statsig.com
