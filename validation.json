@@ -604,8 +604,8 @@
     }
   ],
   "rule_counts": {
-    "shadowrocket": 206316,
-    "mihomo": 206168
+    "shadowrocket": 206610,
+    "mihomo": 206462
   },
   "ignored_shadowrocket_types": [
     "URL-REGEX",
@@ -628,7 +628,7 @@
     "passed": null,
     "reason": "MIHOMO_BIN was not supplied; independent output parsing and routing fixtures only. No core syntax check was performed."
   },
-  "batch": "20261220T052609Z-564049",
+  "batch": "20261221T055849Z-9caf6b",
   "shadowrocket_extension_alias_identical": true,
   "shadowrocket_non_rule_sections_preserved": true,
   "windows_only_processes": [
